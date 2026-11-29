@@ -7,39 +7,42 @@ import RequestHelpModal from "@/components/RequestHelpModal";
 
 export default function VolunteerCard({ volunteer }: { volunteer: PublicVolunteer }) {
   const [modalOpen, setModalOpen] = useState(false);
+  const firstName = volunteer.name.split(" ")[0];
 
   return (
     <>
-      <div className="bg-white rounded-xl border border-gray-200 p-6 flex flex-col">
-        <div className="flex items-center gap-4 mb-4">
-          <div className="w-16 h-16 rounded-full bg-gray-200 overflow-hidden flex-shrink-0">
-            {volunteer.photo_url ? (
-              <Image
-                src={volunteer.photo_url}
-                alt={volunteer.name}
-                width={64}
-                height={64}
-                unoptimized
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-2xl text-gray-400">
-                {volunteer.name.charAt(0)}
-              </div>
-            )}
-          </div>
-          <h3 className="text-xl font-semibold text-gray-900">
-            {volunteer.name}
-          </h3>
+      <article className="flex flex-col rounded-2xl bg-card p-3 ring-1 ring-line">
+        <div className="aspect-[4/3] overflow-hidden rounded-xl bg-raised">
+          {volunteer.photo_url ? (
+            <Image
+              src={volunteer.photo_url}
+              alt={volunteer.name}
+              width={480}
+              height={360}
+              unoptimized
+              className="size-full object-cover object-top"
+            />
+          ) : (
+            <div className="flex size-full items-center justify-center font-display text-6xl text-ink-3">
+              {volunteer.name.charAt(0)}
+            </div>
+          )}
         </div>
-        <p className="text-gray-600 mb-4">{volunteer.bio}</p>
-        <button
-          onClick={() => setModalOpen(true)}
-          className="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary-dark transition-colors"
-        >
-          Request Help
-        </button>
-      </div>
+        <div className="flex flex-1 flex-col px-3 pt-5 pb-3">
+          <h2 className="font-display text-[28px] leading-tight text-ink">
+            {volunteer.name}
+          </h2>
+          <p className="mt-3 line-clamp-5 flex-1 text-base leading-relaxed text-ink-2">
+            {volunteer.bio}
+          </p>
+          <button
+            onClick={() => setModalOpen(true)}
+            className="btn btn-primary mt-6 w-full"
+          >
+            Ask {firstName} for help
+          </button>
+        </div>
+      </article>
 
       <RequestHelpModal
         volunteerId={volunteer.id}

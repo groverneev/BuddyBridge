@@ -1,9 +1,9 @@
 export const CATEGORIES = [
-  { id: "tech", label: "Tech Help", emoji: "💻" },
-  { id: "household", label: "Household Tasks", emoji: "🏠" },
-  { id: "errands", label: "Errands", emoji: "🛒" },
-  { id: "companionship", label: "Companionship", emoji: "☕" },
-  { id: "paperwork", label: "Paperwork & Forms", emoji: "📋" },
+  { id: "tech", label: "Tech Help" },
+  { id: "household", label: "Household Tasks" },
+  { id: "errands", label: "Errands" },
+  { id: "companionship", label: "Companionship" },
+  { id: "paperwork", label: "Paperwork & Forms" },
 ] as const;
 
 export type CategoryId = (typeof CATEGORIES)[number]["id"];

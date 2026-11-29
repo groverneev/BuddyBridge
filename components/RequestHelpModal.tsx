@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { X } from "lucide-react";
 import { requestHelp } from "@/app/actions/request-help";
 import SpamCheck from "@/components/SpamCheck";
 
@@ -17,136 +18,168 @@ export default function RequestHelpModal({
 }) {
   const [state, formAction, isPending] = useActionState(requestHelp, null);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 flex items-end md:items-center justify-center z-50 md:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 md:items-center md:p-6"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-white rounded-t-2xl md:rounded-2xl max-w-lg w-full p-6 md:p-8 shadow-xl max-h-[90vh] overflow-y-auto">
-        <div className="flex items-start justify-between mb-2">
-          <h2 className="text-xl md:text-2xl font-bold text-gray-900">
-            Request Help from {volunteerName}
-          </h2>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="request-title"
+        className="rise-in max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-3xl bg-paper shadow-[0_24px_64px_-16px_rgba(31,27,22,0.4)] md:rounded-3xl"
+      >
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-line bg-paper px-6 pt-6 pb-5 md:px-8">
+          <div>
+            <h2
+              id="request-title"
+              className="font-display text-[30px] leading-tight text-ink"
+            >
+              Ask {volunteerName}
+            </h2>
+            <p className="mt-1 text-base text-ink-2">
+              We’ll get back to you within 24 hours.
+            </p>
+          </div>
           <button
             onClick={onClose}
-            className="p-1 -mr-1 text-gray-400 hover:text-gray-600"
+            className="-mr-2 flex size-11 shrink-0 items-center justify-center rounded-lg text-ink-2 transition-colors hover:bg-raised hover:text-ink"
             aria-label="Close"
           >
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <X className="size-6" strokeWidth={1.5} />
           </button>
         </div>
-        <p className="text-gray-600 mb-6">
-          Fill out this form and we&apos;ll get back to you within 24 hours.
-        </p>
 
-        <form action={formAction} className="space-y-4">
+        <form action={formAction} className="space-y-5 px-6 pt-6 pb-8 md:px-8">
           <input type="hidden" name="volunteer_id" value={volunteerId} />
 
           {state?.error && (
-            <p role="alert" className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-red-800">
+            <p
+              role="alert"
+              className="rounded-xl bg-stop-soft px-4 py-3 text-base text-stop"
+            >
               {state.error}
             </p>
           )}
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Your Name *
+            <label htmlFor="senior_name" className="field-label">
+              Your name
             </label>
             <input
+              id="senior_name"
               type="text"
               name="senior_name"
               required
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary focus:border-transparent"
-              placeholder="Your full name"
+              autoComplete="name"
+              className="field"
             />
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Phone Number *
-            </label>
-            <input
-              type="tel"
-              name="senior_phone"
-              required
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary focus:border-transparent"
-              placeholder="(555) 000-0000"
-            />
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="senior_phone" className="field-label">
+                Phone number
+              </label>
+              <input
+                id="senior_phone"
+                type="tel"
+                name="senior_phone"
+                required
+                autoComplete="tel"
+                className="field"
+                placeholder="(555) 000-0000"
+              />
+            </div>
+            <div>
+              <label htmlFor="senior_email" className="field-label">
+                Email <span className="optional">Optional</span>
+              </label>
+              <input
+                id="senior_email"
+                type="email"
+                name="senior_email"
+                autoComplete="email"
+                className="field"
+              />
+            </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Email (optional)
+            <label htmlFor="senior_address" className="field-label">
+              Your address
             </label>
             <input
-              type="email"
-              name="senior_email"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary focus:border-transparent"
-              placeholder="your@email.com"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Your Address *
-            </label>
-            <input
+              id="senior_address"
               type="text"
               name="senior_address"
               required
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary focus:border-transparent"
+              autoComplete="street-address"
+              className="field"
               placeholder="123 Main St, City, State ZIP"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              What do you need help with? *
+            <label htmlFor="description" className="field-label">
+              What do you need help with?
             </label>
             <textarea
+              id="description"
               name="description"
               required
               rows={3}
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary focus:border-transparent"
-              placeholder="For example: I need help setting up WhatsApp on my phone"
+              className="field"
+              placeholder="For example, setting up WhatsApp on my phone"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Preferred Date & Time *
+            <label htmlFor="preferred_date" className="field-label">
+              Preferred day and time
             </label>
             <input
+              id="preferred_date"
               type="text"
               name="preferred_date"
               required
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary focus:border-transparent"
-              placeholder="e.g. Saturday March 1st at 2:00 PM"
+              className="field"
+              placeholder="For example, Saturday at 2 pm"
             />
           </div>
 
           <SpamCheck />
 
-          <div className="flex gap-3 pt-2">
+          <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row">
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 border border-gray-300 text-gray-700 px-4 py-3 rounded-lg font-medium hover:bg-gray-50 transition-colors"
+              className="btn btn-secondary sm:flex-1"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isPending}
-              className="flex-1 bg-primary text-white px-4 py-3 rounded-lg font-medium hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn btn-primary sm:flex-[2]"
             >
-              {isPending ? "Sending…" : "Send Request"}
+              {isPending ? "Sending…" : "Send request"}
             </button>
           </div>
         </form>

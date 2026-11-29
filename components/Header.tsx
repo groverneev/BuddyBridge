@@ -1,107 +1,87 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import BridgeMark from "@/components/BridgeMark";
+
+const links = [
+  { href: "/walk-with-buddy", label: "Walk with Buddy" },
+  { href: "/our-story", label: "Our story" },
+  { href: "/about", label: "About" },
+  { href: "/volunteer/signup", label: "Volunteer" },
+];
 
 export default function Header() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
   return (
-    <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
-      <nav className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-        <Link href="/" className="text-2xl font-bold text-primary">
-          BuddyBridge
+    <header className="sticky top-0 z-40 border-b border-line bg-paper">
+      <nav className="mx-auto flex h-18 max-w-6xl items-center justify-between px-6 md:px-8">
+        <Link href="/" className="flex items-center gap-2 text-ink">
+          <BridgeMark className="size-7 text-accent" />
+          <span className="text-[21px] font-semibold tracking-[-0.01em]">
+            BuddyBridge
+          </span>
         </Link>
 
-        {/* Desktop nav */}
-        <div className="hidden lg:flex items-center gap-6">
-          <Link
-            href="/walk-with-buddy"
-            className="text-gray-700 hover:text-primary font-medium"
-          >
-            Walk with Buddy
-          </Link>
-          <Link
-            href="/our-story"
-            className="text-gray-700 hover:text-primary font-medium"
-          >
-            Our Story
-          </Link>
-          <Link
-            href="/about"
-            className="text-gray-700 hover:text-primary font-medium"
-          >
-            About
-          </Link>
-          <Link
-            href="/volunteer/signup"
-            className="text-gray-700 hover:text-primary font-medium"
-          >
-            Become a Volunteer
-          </Link>
-          <Link
-            href="/helpers"
-            className="bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-dark"
-          >
-            Browse Helpers
+        <div className="hidden items-center gap-8 lg:flex">
+          {links.map((link) => {
+            const active = pathname.startsWith(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={`text-[17px] transition-colors ${
+                  active ? "text-ink" : "text-ink-2 hover:text-ink"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+          <Link href="/helpers" className="btn btn-primary btn-sm">
+            Find a helper
           </Link>
         </div>
 
-        {/* Mobile hamburger */}
         <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="lg:hidden p-2 -mr-2 text-gray-700"
-          aria-label="Toggle menu"
+          onClick={() => setMenuOpen((open) => !open)}
+          className="-mr-2 flex size-11 items-center justify-center rounded-lg text-ink transition-colors hover:bg-raised lg:hidden"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
         >
           {menuOpen ? (
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <X className="size-6" strokeWidth={1.5} />
           ) : (
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
+            <Menu className="size-6" strokeWidth={1.5} />
           )}
         </button>
       </nav>
 
-      {/* Mobile menu dropdown */}
       {menuOpen && (
-        <div className="lg:hidden border-t border-gray-100 bg-white px-4 py-4 space-y-3">
-          <Link
-            href="/helpers"
-            onClick={() => setMenuOpen(false)}
-            className="block bg-primary text-white px-4 py-3 rounded-lg font-medium text-center hover:bg-primary-dark"
-          >
-            Browse Helpers
-          </Link>
-          <Link
-            href="/volunteer/signup"
-            onClick={() => setMenuOpen(false)}
-            className="block text-gray-700 px-4 py-3 rounded-lg font-medium text-center hover:bg-gray-50"
-          >
-            Become a Volunteer
-          </Link>
-          <Link
-            href="/walk-with-buddy"
-            onClick={() => setMenuOpen(false)}
-            className="block text-gray-700 px-4 py-3 rounded-lg font-medium text-center hover:bg-gray-50"
-          >
-            Walk with Buddy
-          </Link>
-          <Link
-            href="/our-story"
-            onClick={() => setMenuOpen(false)}
-            className="block text-gray-700 px-4 py-3 rounded-lg font-medium text-center hover:bg-gray-50"
-          >
-            Our Story
-          </Link>
-          <Link
-            href="/about"
-            onClick={() => setMenuOpen(false)}
-            className="block text-gray-700 px-4 py-3 rounded-lg font-medium text-center hover:bg-gray-50"
-          >
-            About
+        <div className="rise-in border-t border-line bg-paper px-6 pt-2 pb-6 lg:hidden">
+          <ul className="divide-y divide-line">
+            {links.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="block py-4 text-xl text-ink"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/helpers" className="btn btn-primary mt-4 w-full">
+            Find a helper
           </Link>
         </div>
       )}

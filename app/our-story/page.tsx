@@ -1,96 +1,113 @@
+import Image from "next/image";
 import Link from "next/link";
+import PageHeader from "@/components/PageHeader";
+import BridgeMark from "@/components/BridgeMark";
+
+function Turn({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="pt-6 font-display text-[28px] leading-snug tracking-[-0.01em] text-ink md:text-[32px]">
+      {children}
+    </p>
+  );
+}
+
+function Divider() {
+  return (
+    <div className="flex items-center gap-4 py-6" aria-hidden="true">
+      <span className="h-px flex-1 bg-line" />
+      <BridgeMark className="size-6 text-ink-3" />
+      <span className="h-px flex-1 bg-line" />
+    </div>
+  );
+}
 
 export default function OurStoryPage() {
   return (
-    <div>
-      {/* Hero */}
-      <div className="bg-gradient-to-br from-emerald-700 to-teal-800 py-16 px-4 text-center text-white">
-        <h1 className="text-4xl md:text-5xl font-bold mb-3">Our Story</h1>
-        <p className="text-emerald-100 text-lg max-w-2xl mx-auto">
-          Why BuddyBridge exists
+    <>
+      <PageHeader eyebrow="Our story" title="It started on a sidewalk in Saratoga" />
+
+      <article className="mx-auto max-w-[680px] space-y-6 px-6 py-16 text-xl leading-[1.7] text-ink-2 md:py-20">
+        <p>
+          An elderly neighbor had collapsed while taking out his trash, alone.
+          As my father and I rushed to help, one thought kept running through
+          my mind.
         </p>
-      </div>
 
-      {/* Content */}
-      <div className="max-w-3xl mx-auto px-4 py-12">
-        <article className="prose-lg text-gray-600 space-y-6">
-          <p className="text-xl md:text-2xl font-medium text-gray-800 leading-relaxed">
-            It started on a sidewalk in Saratoga.
+        <blockquote className="border-l-2 border-accent py-1 pl-6 font-display text-[28px] leading-snug text-ink md:text-[32px]">
+          Why did an 85-year-old have to do this by himself?
+        </blockquote>
+
+        <p>
+          He recovered. But I couldn&apos;t shake the frustration. In a
+          neighborhood full of capable teenagers, why wasn&apos;t anyone lending
+          a hand?
+        </p>
+
+        <Divider />
+
+        <Turn>Then I noticed something else.</Turn>
+
+        <p>
+          My generation lives in a social media first world, connected online
+          but often isolated in real life. We rarely talk to anyone outside our
+          age group. Researchers call it a &ldquo;crisis of connection,&rdquo;
+          and I see it every day.
+        </p>
+
+        <Turn>That&apos;s when it clicked.</Turn>
+
+        <p>
+          Seniors need a hand with everyday tasks. Teens need meaningful
+          connection beyond their screens. What if we could bring them
+          together?
+        </p>
+
+        <Divider />
+
+        <p>
+          <span className="font-medium text-ink">BuddyBridge</span> is that
+          bridge: a simple way for students to help seniors in their community
+          with things like setting up email, carrying groceries, or just sharing
+          a conversation. There are no apps to download and no complicated
+          technology involved. We are simply neighbors helping neighbors.
+        </p>
+
+        <p>
+          We&apos;re not trying to replace family or professional care.
+          We&apos;re here for the small stuff that makes daily life a little
+          easier and a little less lonely for everyone.
+        </p>
+
+        <div className="flex items-center gap-4 pt-6">
+          <Image
+            src="/neev.png"
+            alt=""
+            width={56}
+            height={56}
+            className="size-14 rounded-full object-cover"
+          />
+          <p className="text-lg leading-tight text-ink">
+            Neev Grover
+            <span className="block text-base text-ink-3">Founder</span>
           </p>
-
-          <p>
-            An elderly neighbor had collapsed while taking out his trash, alone.
-            As my father and I rushed to help, one thought kept running through
-            my mind: <em>Why did an 85-year-old have to do this by himself?</em>
-          </p>
-
-          <p>
-            He recovered. But I couldn&apos;t shake the frustration. In a
-            neighborhood full of capable teenagers, why wasn&apos;t anyone
-            lending a hand?
-          </p>
-
-          <hr className="border-gray-200 my-8" />
-
-          <p className="text-lg font-medium text-gray-800">
-            Then I noticed something else.
-          </p>
-
-          <p>
-            My generation lives in a social media first world,
-            connected online but often isolated in real life.
-            We rarely talk to anyone outside our age group.
-            Researchers call it a &ldquo;crisis of connection,&rdquo; and I see
-            it every day.
-          </p>
-
-          <p className="text-lg font-medium text-gray-800">
-            That&apos;s when it clicked.
-          </p>
-
-          <p>
-            Seniors need a hand with everyday tasks. Teens need meaningful
-            connection beyond their screens. What if we could bring them
-            together?
-          </p>
-
-          <hr className="border-gray-200 my-8" />
-
-          <p>
-            <strong className="text-gray-800">BuddyBridge</strong> is that
-            bridge: a simple way for students to help seniors in their
-            community with things like setting up email, carrying groceries, or
-            just sharing a conversation. There are no apps to download and there isn't any complicated
-            technology involved. We are simply neighbors helping neighbors.
-          </p>
-
-          <p>
-            We&apos;re not trying to replace family or professional care.
-            We&apos;re simply here for the small stuff that makes daily life a little
-            easier and a little less lonely for everyone.
-          </p>
-
-          <p className="text-right text-gray-800 font-medium italic pt-4">
-            — Neev, Founder
-          </p>
-        </article>
-
-        {/* CTA */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mt-12">
-          <Link
-            href="/helpers"
-            className="inline-block bg-primary text-white text-lg px-6 py-3 rounded-xl font-semibold hover:bg-primary-dark transition-colors text-center"
-          >
-            Find a Helper
-          </Link>
-          <Link
-            href="/volunteer/signup"
-            className="inline-block border-2 border-primary text-primary text-lg px-6 py-3 rounded-xl font-semibold hover:bg-primary hover:text-white transition-colors text-center"
-          >
-            Become a Volunteer
-          </Link>
         </div>
-      </div>
-    </div>
+      </article>
+
+      <section className="border-t border-line bg-card">
+        <div className="mx-auto flex max-w-[680px] flex-col gap-6 px-6 py-16 md:flex-row md:items-center md:justify-between">
+          <p className="font-display text-[28px] leading-tight text-ink">
+            Be part of the next chapter
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link href="/helpers" className="btn btn-primary">
+              Find a helper
+            </Link>
+            <Link href="/volunteer/signup" className="btn btn-secondary">
+              Volunteer
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

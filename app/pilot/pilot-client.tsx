@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { SiteImageWithUrl } from "@/lib/types";
 
 function getDimensions(image: SiteImageWithUrl) {
@@ -14,112 +15,130 @@ function getDimensions(image: SiteImageWithUrl) {
     : { width: 1200, height: 900 };
 }
 
+const altFor = (image: SiteImageWithUrl) =>
+  image.alt_text || "BuddyBridge pilot gallery photo";
+
 export default function PilotClient({ images }: { images: SiteImageWithUrl[] }) {
-  const [selected, setSelected] = useState<SiteImageWithUrl | null>(null);
-  const [selectedIndex, setSelectedIndex] = useState<number>(0);
+  const [index, setIndex] = useState<number | null>(null);
+  const selected = index === null ? null : images[index];
 
-  function open(image: SiteImageWithUrl, index: number) {
-    setSelected(image);
-    setSelectedIndex(index);
+  const close = useCallback(() => setIndex(null), []);
+  const step = useCallback(
+    (delta: number) =>
+      setIndex((i) => (i === null ? i : (i + delta + images.length) % images.length)),
+    [images.length]
+  );
+
+  useEffect(() => {
+    if (index === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [index, close, step]);
+
+  if (images.length === 0) {
+    return (
+      <p className="rounded-2xl border border-dashed border-line-strong px-6 py-16 text-center text-lg text-ink-2">
+        Photos from the pilot are on their way.
+      </p>
+    );
   }
 
-  function close() {
-    setSelected(null);
-  }
-
-  function prev() {
-    const i = (selectedIndex - 1 + images.length) % images.length;
-    setSelected(images[i]);
-    setSelectedIndex(i);
-  }
-
-  function next() {
-    const i = (selectedIndex + 1) % images.length;
-    setSelected(images[i]);
-    setSelectedIndex(i);
-  }
+  const controlClass =
+    "flex size-12 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20";
 
   return (
     <>
-      {/* Masonry grid */}
-      <div className="columns-2 md:columns-3 gap-3">
+      <div className="columns-2 gap-4 md:columns-3">
         {images.map((image, i) => {
           const { width, height } = getDimensions(image);
           return (
-            <div
+            <button
               key={image.id}
-              className="break-inside-avoid mb-3 cursor-pointer overflow-hidden rounded-xl group"
-              onClick={() => open(image, i)}
+              type="button"
+              className="mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl bg-raised transition-opacity hover:opacity-90"
+              onClick={() => setIndex(i)}
             >
               <Image
                 src={image.url}
-                alt={image.alt_text || "BuddyBridge pilot gallery photo"}
+                alt={altFor(image)}
                 width={width}
                 height={height}
                 unoptimized
                 style={{ width: "100%", height: "auto" }}
-                className="transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"
               />
-            </div>
+              {image.caption && (
+                <span className="block bg-card px-4 py-3 text-left text-base text-ink-2">
+                  {image.caption}
+                </span>
+              )}
+            </button>
           );
         })}
       </div>
 
-      {/* Lightbox */}
-      {selected && (
+      {selected && index !== null && (
         <div
-          className="fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Photo viewer"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#12110f]/95 p-4 md:p-20"
           onClick={close}
         >
-          {/* Close button */}
           <button
             onClick={close}
-            className="absolute top-4 right-4 text-white/80 hover:text-white transition-colors"
+            className={`${controlClass} absolute top-4 right-4`}
             aria-label="Close"
           >
-            <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <X className="size-6" strokeWidth={1.5} />
           </button>
 
-          {/* Prev button */}
           <button
-            onClick={(e) => { e.stopPropagation(); prev(); }}
-            className="absolute left-4 text-white/80 hover:text-white transition-colors"
-            aria-label="Previous"
+            onClick={(e) => {
+              e.stopPropagation();
+              step(-1);
+            }}
+            className={`${controlClass} absolute left-4`}
+            aria-label="Previous photo"
           >
-            <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
+            <ChevronLeft className="size-6" strokeWidth={1.5} />
           </button>
 
-          {/* Image */}
-          <Image
-            src={selected.url}
-            alt={selected.alt_text || "BuddyBridge pilot gallery photo"}
-            {...getDimensions(selected)}
-            unoptimized
-            style={{ maxWidth: "100%", maxHeight: "90vh", width: "auto", height: "auto" }}
-            className="rounded-xl shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          />
+          <figure className="rise-in" onClick={(e) => e.stopPropagation()}>
+            <Image
+              src={selected.url}
+              alt={altFor(selected)}
+              {...getDimensions(selected)}
+              unoptimized
+              style={{ maxWidth: "100%", maxHeight: "80vh", width: "auto", height: "auto" }}
+              className="rounded-xl"
+            />
+            {selected.caption && (
+              <figcaption className="mt-4 text-center text-base text-white/80">
+                {selected.caption}
+              </figcaption>
+            )}
+          </figure>
 
-          {/* Next button */}
           <button
-            onClick={(e) => { e.stopPropagation(); next(); }}
-            className="absolute right-4 text-white/80 hover:text-white transition-colors"
-            aria-label="Next"
+            onClick={(e) => {
+              e.stopPropagation();
+              step(1);
+            }}
+            className={`${controlClass} absolute right-4`}
+            aria-label="Next photo"
           >
-            <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
+            <ChevronRight className="size-6" strokeWidth={1.5} />
           </button>
 
-          {/* Counter */}
-          <div className="absolute bottom-4 text-white/60 text-sm">
-            {selectedIndex + 1} / {images.length}
-          </div>
+          <p className="absolute bottom-4 text-sm tabular-nums text-white/60">
+            {index + 1} of {images.length}
+          </p>
         </div>
       )}
     </>

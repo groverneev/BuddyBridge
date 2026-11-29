@@ -1,272 +1,290 @@
 import Image from "next/image";
 import Link from "next/link";
+import {
+  ArrowRight,
+  BrushCleaning,
+  Dog,
+  Droplets,
+  Flower2,
+  Laptop,
+  Trash2,
+} from "lucide-react";
 import heroPicture from "@/public/HomepagePicture.png";
-
-const reviews = [
-  {
-    quote: "Neev comes by every week to take out the trash. It's a small thing, but it really means a lot to me.",
-    name: "Trimual Kumar",
-  },
-  {
-    quote: "I was nervous about having a stranger help me, but Neev was amazing. He was so kind that I felt completely at ease right away.",
-    name: "Mr. Roberts",
-  },
-  {
-    quote: "I didn't expect how sweet Meher would be. She would stop for a little chat on my porch for a couple of minutes and it would brighten my day.",
-    name: "Mr. Jain",
-  },
-];
+import BridgeMark from "@/components/BridgeMark";
 
 const tasks = [
-  {
-    icon: (
-      // Trash can
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8">
-        <path d="M3 6h18v2H3V6zm2 3h14l-1.5 12H6.5L5 9zm5 2v8h2v-8h-2zm4 0v8h2v-8h-2zM9 3h6v2H9V3z"/>
-      </svg>
-    ),
-    title: "Moving Trash Cans",
-    description: "Heavy bins to curb on trash day",
-  },
-  {
-    icon: (
-      // Laptop
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8">
-        <path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v9H4V6zm-2 9h20l1 2H1l1-2z"/>
-      </svg>
-    ),
-    title: "Tech Help",
-    description: "WhatsApp, FaceTime, scanning docs",
-  },
-  {
-    icon: (
-      // Broom
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8">
-        <path d="M19.36 2.72L20.78 4.14 7.29 17.63C7.75 18.33 8 19.14 8 20H2C2 16.69 4.69 14 8 14L19.36 2.72M16 1L21 6L19 8L14 3L16 1z"/>
-      </svg>
-    ),
-    title: "Walkway Sweeping",
-    description: "Clearing leaves & pine needles",
-  },
-  {
-    icon: (
-      // Seedling / flower
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8">
-        <path d="M12 22V13M12 13C12 13 7 12 7 7C7 4.24 9.24 2 12 2C14.76 2 17 4.24 17 7C17 12 12 13 12 13Z"/>
-        <path d="M12 13C12 13 9 16 5 15"/>
-      </svg>
-    ),
-    title: "Flower Planting",
-    description: "Digging and planting in gardens",
-  },
-  {
-    icon: (
-      // Water drop
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8">
-        <path d="M12 2C12 2 5 10 5 15a7 7 0 0014 0C19 10 12 2 12 2z"/>
-      </svg>
-    ),
-    title: "Garden Watering",
-    description: "Watering front porch plants",
-  },
-  {
-    icon: (
-      // Paw print
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8">
-        <circle cx="4.5" cy="9.5" r="2.5"/>
-        <circle cx="9" cy="5.5" r="2.5"/>
-        <circle cx="15" cy="5.5" r="2.5"/>
-        <circle cx="19.5" cy="9.5" r="2.5"/>
-        <path d="M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.16 1.5.01 2.2-.28.63-.26 1.17-.68 1.73-1.04.59-.37 1.19-.74 1.9-.74.71 0 1.31.37 1.9.74.56.36 1.1.78 1.73 1.04.7.29 1.47.44 2.2.28 1.31-.29 2.04-1.3 2.33-2.32.3-2.03-1.31-3.48-2.62-4.79z"/>
-      </svg>
-    ),
-    title: "Dog Walking",
-    description: "Neighborhood walks for furry friends",
-  },
+  { icon: Trash2, title: "Moving trash cans", description: "Heavy bins to the curb on trash day" },
+  { icon: Laptop, title: "Tech help", description: "WhatsApp, FaceTime, scanning documents" },
+  { icon: BrushCleaning, title: "Walkway sweeping", description: "Clearing leaves and pine needles" },
+  { icon: Flower2, title: "Flower planting", description: "Digging and planting in the garden" },
+  { icon: Droplets, title: "Garden watering", description: "Watering front porch plants" },
+  { icon: Dog, title: "Dog walking", description: "Neighborhood walks for furry friends" },
 ];
 
 const steps = [
   {
-    number: "1",
-    title: "Request Help",
-    description: "Start by sending in a help request so we can connect you with the right volunteer.",
+    title: "Choose a helper",
+    description:
+      "Browse our volunteers and pick someone. Each one has a short profile so you can get to know them first.",
   },
   {
-    number: "2",
-    title: "Tell Us What You Need",
-    description: "Share what you need help with and any timing details. The form is simple and quick to fill out.",
+    title: "Tell us what you need",
+    description:
+      "Share what you need help with and when. The form is short and takes a couple of minutes.",
   },
   {
-    number: "3",
-    title: "We'll Be There",
-    description: "We'll match you with a volunteer and follow up by phone or email to confirm everything.",
+    title: "We’ll be there",
+    description:
+      "We match you with your volunteer and follow up by phone or email to confirm everything.",
   },
 ];
 
-export default function HomePage() {
+const reviews = [
+  {
+    quote:
+      "I was nervous about having a stranger help me, but Neev was amazing. He was so kind that I felt completely at ease right away.",
+    name: "Mr. Roberts",
+  },
+  {
+    quote:
+      "Neev comes by every week to take out the trash. It’s a small thing, but it really means a lot to me.",
+    name: "Trimual Kumar",
+  },
+  {
+    quote:
+      "I didn’t expect how sweet Meher would be. She would stop for a little chat on my porch for a couple of minutes and it would brighten my day.",
+    name: "Mr. Jain",
+  },
+];
+
+const faces = [
+  { src: "/neev.png", name: "Neev" },
+  { src: "/meher.png", name: "Meher" },
+  { src: "/anika.png", name: "Anaika" },
+];
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div>
-      {/* Hero */}
-      <section className="bg-white py-16 md:py-24 px-4">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-          {/* Left: text */}
-          <div>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-              Bridging Generations, One Task at a Time
-            </h1>
-            <p className="text-xl text-gray-500 mb-10 leading-relaxed">
-              Need a hand with technology, household chores, or everyday tasks?
-              Our trusted teen volunteers are here to help, free of charge.
-            </p>
-            <Link
-              href="/helpers"
-              className="inline-block bg-emerald-700 text-white text-xl px-8 py-4 rounded-full font-semibold hover:bg-emerald-800 transition-colors"
-            >
-              Request Help
+    <p className="mb-4 flex items-center gap-2 text-base text-ink-3">
+      <BridgeMark className="size-5 text-accent" />
+      {children}
+    </p>
+  );
+}
+
+export default function HomePage() {
+  const [featured, ...otherReviews] = reviews;
+
+  return (
+    <>
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-12 pb-20 md:px-8 lg:min-h-[min(calc(100svh-72px),880px)] lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-16">
+        <div className="rise-in">
+          <p className="mb-6 text-lg text-ink-2">
+            Neighbors helping neighbors
+          </p>
+          <h1 className="font-display text-[44px] leading-[1.04] tracking-[-0.02em] text-ink sm:text-[56px] lg:text-[72px] lg:tracking-[-0.03em]">
+            A neighbor’s hand for the everyday things
+          </h1>
+          <p className="mt-6 max-w-xl text-xl leading-relaxed text-ink-2">
+            Trash day, a new phone, a garden that needs water. Local teen
+            volunteers are here to help, and it never costs a thing.
+          </p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Link href="/helpers" className="btn btn-primary">
+              Request help
+              <ArrowRight className="size-5" strokeWidth={1.75} />
+            </Link>
+            <Link href="/volunteer/signup" className="btn btn-secondary">
+              Become a volunteer
             </Link>
           </div>
+        </div>
 
-          {/* Right: photo with offset emerald background */}
-          <div className="flex justify-center">
+        <figure className="rise-in relative mx-auto w-full max-w-md lg:max-w-none [animation-delay:80ms]">
+          <div className="overflow-hidden rounded-[20px] bg-raised shadow-[0_24px_48px_-24px_rgba(31,27,22,0.35)]">
             <Image
               src={heroPicture}
-              alt="Volunteer helping a senior"
-              className="rounded-3xl w-full max-w-sm md:max-w-full object-cover shadow-lg"
-              style={{ maxHeight: "560px", objectPosition: "top" }}
+              alt="Neev, a BuddyBridge volunteer, standing with a senior neighbor beside the trash bins he brought to the curb"
+              className="aspect-[4/5] w-full object-cover object-top"
+              sizes="(min-width: 1024px) 520px, 100vw"
               priority
             />
           </div>
-        </div>
+
+          <div className="absolute -bottom-8 left-4 w-[272px] rounded-2xl bg-card p-5 shadow-[0_12px_32px_-8px_rgba(31,27,22,0.28)] ring-1 ring-line sm:-left-8 lg:-left-12">
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-ink-3">Weekly visit</span>
+              <span className="flex items-center gap-1.5 text-sm text-accent">
+                <span className="size-2 rounded-full bg-accent" />
+                Done
+              </span>
+            </div>
+            <p className="mt-2 text-lg font-medium leading-snug text-ink">
+              Bins out to the curb
+            </p>
+            <div className="mt-4 flex items-center gap-3 border-t border-line pt-4">
+              <Image
+                src="/neev.png"
+                alt=""
+                width={36}
+                height={36}
+                className="size-9 rounded-full object-cover"
+              />
+              <p className="text-[15px] leading-tight text-ink-2">
+                Neev
+                <span className="block text-ink-3">Every trash day</span>
+              </p>
+            </div>
+          </div>
+        </figure>
       </section>
 
-      {/* What We Do */}
-      <section className="py-16 px-4 bg-emerald-50">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
-            What We Do
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {tasks.map((task) => (
-              <div
-                key={task.title}
-                className="bg-white rounded-2xl p-6 flex flex-col items-start gap-3 shadow-sm"
+      <section className="border-t border-line bg-card">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:px-8 md:py-28 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <div>
+            <SectionLabel>What we do</SectionLabel>
+            <h2 className="font-display text-[36px] leading-[1.1] tracking-[-0.02em] md:text-[44px]">
+              Small jobs that make a big difference
+            </h2>
+            <p className="mt-4 text-lg text-ink-2">
+              All outdoors, all free, all done by a volunteer you can meet first.
+            </p>
+          </div>
+          <ul className="grid border-t border-line sm:grid-cols-2 sm:gap-x-12">
+            {tasks.map(({ icon: Icon, title, description }) => (
+              <li
+                key={title}
+                className="flex gap-4 border-b border-line py-6"
               >
-                <div className="text-emerald-700">{task.icon}</div>
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                  <Icon className="size-[22px]" strokeWidth={1.5} />
+                </span>
                 <div>
-                  <p className="font-semibold text-gray-900">{task.title}</p>
-                  <p className="text-sm text-gray-500 mt-1">{task.description}</p>
+                  <p className="text-lg font-medium text-ink">{title}</p>
+                  <p className="mt-1 text-base text-ink-2">{description}</p>
                 </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28">
+        <SectionLabel>How it works</SectionLabel>
+        <h2 className="max-w-2xl font-display text-[36px] leading-[1.1] tracking-[-0.02em] md:text-[44px]">
+          Three steps, no apps to download
+        </h2>
+        <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+          {steps.map((step, i) => (
+            <li key={step.title} className="relative">
+              <div className="mb-6 flex items-center gap-4">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-line-strong bg-card font-display text-2xl tabular-nums text-accent">
+                  {i + 1}
+                </span>
+                {i < steps.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="hidden h-px flex-1 border-t border-dashed border-line-strong md:block"
+                  />
+                )}
               </div>
+              <h3 className="text-xl font-medium text-ink">{step.title}</h3>
+              <p className="mt-2 text-lg text-ink-2">{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="px-4 md:px-8">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 rounded-3xl bg-accent-dark px-6 py-16 text-white md:px-16 md:py-20 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <p className="mb-4 text-base text-white/70">Our volunteers</p>
+            <h2 className="font-display text-[36px] leading-[1.1] tracking-[-0.02em] md:text-[44px]">
+              Students from your neighborhood who want to give back
+            </h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
+              Our volunteers are local high school and college students. Each
+              one creates a profile so you can get to know them before you ask
+              for help. Every service is free. They do this because they care.
+            </p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/helpers"
+                className="btn bg-white text-accent-dark hover:bg-paper"
+              >
+                Meet the helpers
+              </Link>
+              <Link
+                href="/volunteer/signup"
+                className="btn text-white ring-1 ring-white/30 hover:bg-white/10"
+              >
+                Become a volunteer
+              </Link>
+            </div>
+          </div>
+
+          <ul className="grid grid-cols-3 gap-3 sm:gap-4">
+            {faces.map((face, i) => (
+              <li key={face.name} className={i === 1 ? "translate-y-6" : ""}>
+                <Image
+                  src={face.src}
+                  alt={face.name}
+                  width={220}
+                  height={280}
+                  className="aspect-[4/5] w-full rounded-2xl object-cover"
+                />
+                <p className="mt-3 text-center text-base text-white/80">
+                  {face.name}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28">
+        <SectionLabel>What seniors are saying</SectionLabel>
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+          <figure>
+            <blockquote className="font-display text-[30px] leading-[1.3] tracking-[-0.01em] text-ink md:text-[40px]">
+              “{featured.quote}”
+            </blockquote>
+            <figcaption className="mt-6 text-lg text-ink-2">
+              {featured.name}
+            </figcaption>
+          </figure>
+          <div className="divide-y divide-line border-y border-line">
+            {otherReviews.map((review) => (
+              <figure key={review.name} className="py-8">
+                <blockquote className="text-lg leading-relaxed text-ink">
+                  “{review.quote}”
+                </blockquote>
+                <figcaption className="mt-3 text-base text-ink-3">
+                  {review.name}
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
       </section>
 
-      {/* How It Works */}
-      <section className="py-16 px-4 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
-            How It Works
-          </h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            {steps.map((step) => (
-              <div key={step.number} className="text-center">
-                <div className="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                  {step.number}
-                </div>
-                <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
-                <p className="text-gray-600">{step.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Trust Section */}
-      <section className="py-16 px-4 bg-emerald-50">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">
-            Our Volunteers
-          </h2>
-          <p className="text-lg text-gray-600 mb-4">
-            Our volunteers are local high school and college students who want
-            to give back to their community. Each volunteer creates a profile so
-            you can get to know them before requesting help.
-          </p>
-          <p className="text-lg text-gray-600 mb-8">
-            All services are completely free. Our volunteers do this because
-            they care.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/helpers"
-              className="inline-block bg-primary text-white text-lg px-6 py-3 rounded-xl font-semibold hover:bg-primary-dark transition-colors"
-            >
-              Get Help
-            </Link>
-            <Link
-              href="/volunteer/signup"
-              className="inline-block border-2 border-primary text-primary text-lg px-6 py-3 rounded-xl font-semibold hover:bg-primary hover:text-white transition-colors"
-            >
-              Become a Volunteer
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Reviews */}
-      <section className="py-16 px-4 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
-            What Seniors Are Saying
-          </h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            {reviews.map((review) => (
-              <div key={review.name} className="flex flex-col items-center text-center">
-                <span className="text-4xl text-emerald-300 leading-none mb-2">&ldquo;</span>
-                <p className="text-gray-600 italic mb-4">{review.quote}</p>
-                <p className="font-semibold text-gray-800 text-sm">— {review.name}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Our Story */}
-      <section className="py-16 px-4 bg-emerald-50">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">
-            Our Story
-          </h2>
-          <p className="text-lg text-gray-600 mb-2">
+      <section className="border-t border-line bg-card">
+        <div className="mx-auto max-w-3xl px-6 py-20 text-center md:py-28">
+          <p className="mb-6 text-base text-ink-3">Our story</p>
+          <p className="font-display text-[32px] leading-[1.2] tracking-[-0.01em] text-ink md:text-[44px]">
             It started on a sidewalk in Saratoga, when an elderly neighbor
             collapsed while taking out his trash.
           </p>
-          <p className="text-lg text-gray-600 mb-8">
-            That moment sparked a simple idea: seniors need a hand, teens need
+          <p className="mx-auto mt-6 max-w-xl text-lg text-ink-2">
+            That moment sparked a simple idea. Seniors need a hand, teens need
             meaningful connection. What if we brought them together?
           </p>
-          <Link
-            href="/our-story"
-            className="inline-flex items-center text-lg text-primary font-semibold bg-emerald-50 border border-emerald-200 px-6 py-3 rounded-xl hover:bg-emerald-100 transition-colors"
-          >
+          <Link href="/our-story" className="text-link mt-8 text-lg">
             Read the full story
-            <svg
-              className="w-5 h-5 ml-2"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
+            <ArrowRight className="size-5" strokeWidth={1.75} />
           </Link>
         </div>
       </section>
-    </div>
+    </>
   );
 }

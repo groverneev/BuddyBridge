@@ -1,37 +1,45 @@
 import PilotClient from "./pilot-client";
+import PageHeader from "@/components/PageHeader";
 import { getSiteImages } from "@/lib/site-images";
 
 export const dynamic = "force-dynamic";
 
 const stats = [
-  { value: "14", label: "Completed Jobs" },
-  { value: "5", label: "Senior Households" },
-  { value: "100%", label: "Completion Rate" },
+  { value: "14", label: "Completed jobs" },
+  { value: "5", label: "Senior households" },
+  { value: "100%", label: "Completion rate" },
 ];
 
 export default async function PilotPage() {
   const images = await getSiteImages("pilot");
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-12">
-      <div className="mb-10">
-        <h1 className="text-3xl font-bold text-gray-900 mb-3">Our Pilot</h1>
-        <p className="text-lg text-gray-600 max-w-2xl">
-          A look at BuddyBridge in action — volunteers and seniors connecting in our community.
-        </p>
-      </div>
+    <>
+      <PageHeader
+        eyebrow="Our pilot"
+        title="BuddyBridge in action"
+        lede="Volunteers and seniors connecting in our community."
+      />
 
-      {/* Stats */}
-      <div className="grid grid-cols-3 gap-4 mb-12">
-        {stats.map((stat) => (
-          <div key={stat.label} className="bg-emerald-50 rounded-2xl py-8 px-4 text-center">
-            <p className="text-5xl font-bold text-emerald-700 mb-2">{stat.value}</p>
-            <p className="text-gray-600 font-medium">{stat.label}</p>
-          </div>
-        ))}
-      </div>
+      <div className="mx-auto max-w-6xl px-6 py-12 md:px-8 md:py-16">
+        <dl className="grid grid-cols-3 divide-x divide-line border-y border-line">
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="flex flex-col-reverse gap-3 px-4 py-8 first:pl-0 md:px-8"
+            >
+              <dt className="text-base text-ink-2 md:text-lg">{stat.label}</dt>
+              <dd className="font-display text-[44px] leading-none tabular-nums text-ink md:text-[64px]">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
 
-      <PilotClient images={images} />
-    </div>
+        <div className="mt-12">
+          <PilotClient images={images} />
+        </div>
+      </div>
+    </>
   );
 }

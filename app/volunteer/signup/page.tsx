@@ -2,11 +2,12 @@
 
 import { useSearchParams } from "next/navigation";
 import { Suspense, useTransition, useState } from "react";
-import { volunteerSignup } from "@/app/actions/volunteer-signup";
 import Link from "next/link";
+import { Check, ImagePlus, ShieldCheck, Clock, HeartHandshake } from "lucide-react";
+import { volunteerSignup } from "@/app/actions/volunteer-signup";
 import SpamCheck from "@/components/SpamCheck";
+import BridgeMark from "@/components/BridgeMark";
 
-/** Resize + re-encode an image to JPEG so it never exceeds ~500 KB. */
 async function compressImage(file: File): Promise<File> {
   return new Promise((resolve) => {
     const reader = new FileReader();
@@ -47,6 +48,51 @@ async function compressImage(file: File): Promise<File> {
   });
 }
 
+const expectations = [
+  {
+    icon: HeartHandshake,
+    title: "Help a neighbor",
+    text: "Trash bins, tech questions, garden chores, and good conversation.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Outdoors only",
+    text: "Every visit happens outside the home, for everyone’s safety.",
+  },
+  {
+    icon: Clock,
+    title: "Earn service hours",
+    text: "60 Link-Points equal one verified service hour.",
+  },
+];
+
+function SignupSuccess() {
+  return (
+    <div className="mx-auto max-w-xl px-6 py-24 text-center md:py-32">
+      <div className="rise-in">
+        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-accent-soft text-accent">
+          <Check className="size-8" strokeWidth={2} />
+        </span>
+        <h1 className="mt-8 font-display text-[44px] leading-tight tracking-[-0.02em] text-ink">
+          Welcome to BuddyBridge
+        </h1>
+        <p className="mt-4 text-xl leading-relaxed text-ink-2">
+          Thank you for signing up. Your profile is now live, and seniors in
+          your community can ask for your help.
+        </p>
+        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <Link href="/helpers" className="btn btn-primary">
+            See your profile
+          </Link>
+          <Link href="/conduct" className="btn btn-secondary">
+            Read the code of conduct
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function SignupForm() {
   const searchParams = useSearchParams();
   const success = searchParams.get("success");
@@ -54,26 +100,7 @@ function SignupForm() {
   const [photoName, setPhotoName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  if (success) {
-    return (
-      <div className="max-w-2xl mx-auto px-4 py-20 text-center">
-        <div className="text-6xl mb-6">&#127881;</div>
-        <h1 className="text-3xl font-bold text-gray-900 mb-4">
-          Welcome to BuddyBridge!
-        </h1>
-        <p className="text-xl text-gray-600 mb-8">
-          Thank you for signing up as a volunteer. Your profile is now live and
-          seniors in your community can request your help.
-        </p>
-        <Link
-          href="/helpers"
-          className="inline-block bg-primary text-white text-lg px-6 py-3 rounded-xl font-semibold hover:bg-primary-dark transition-colors"
-        >
-          View All Helpers
-        </Link>
-      </div>
-    );
-  }
+  if (success) return <SignupSuccess />;
 
   async function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -91,70 +118,89 @@ function SignupForm() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold text-gray-900 mb-2">
-        Become a Volunteer
-      </h1>
-      <p className="text-gray-600 text-lg mb-8">
-        Join BuddyBridge and help seniors in your community with everyday tasks.
-      </p>
+    <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:px-8 md:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+      <div className="rise-in">
+        <p className="mb-4 flex items-center gap-2 text-base text-ink-3">
+          <BridgeMark className="size-5 text-accent" />
+          For students
+        </p>
+        <h1 className="font-display text-[44px] leading-[1.05] tracking-[-0.02em] text-ink md:text-[64px]">
+          Become a volunteer
+        </h1>
+        <p className="mt-6 max-w-lg text-xl leading-relaxed text-ink-2">
+          Join BuddyBridge and help seniors in your community with everyday
+          tasks. Your profile goes live as soon as you sign up.
+        </p>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+        <ul className="mt-12 space-y-8">
+          {expectations.map(({ icon: Icon, title, text }) => (
+            <li key={title} className="flex gap-4">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                <Icon className="size-[22px]" strokeWidth={1.5} />
+              </span>
+              <div>
+                <p className="text-lg font-medium text-ink">{title}</p>
+                <p className="mt-1 text-base text-ink-2">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-10 text-base text-ink-2">
+          Please read our{" "}
+          <Link href="/conduct" className="text-link">
+            code of conduct
+          </Link>{" "}
+          before your first visit.
+        </p>
+      </div>
+
+      <form
+        onSubmit={handleSubmit}
+        className="rise-in h-fit space-y-5 rounded-3xl bg-card p-6 ring-1 ring-line [animation-delay:80ms] md:p-10"
+      >
         {error && (
-          <p role="alert" className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-red-800">
+          <p role="alert" className="rounded-xl bg-stop-soft px-4 py-3 text-base text-stop">
             {error}
           </p>
         )}
 
-        {/* Name */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Full Name *
+          <label htmlFor="name" className="field-label">
+            Full name
           </label>
-          <input
-            type="text"
-            name="name"
-            required
-            className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary focus:border-transparent"
-          />
+          <input id="name" type="text" name="name" required autoComplete="name" className="field" />
         </div>
 
-        {/* Email */}
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Email *
-          </label>
-          <input
-            type="email"
-            name="email"
-            required
-            className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary focus:border-transparent"
-          />
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor="email" className="field-label">
+              Email
+            </label>
+            <input id="email" type="email" name="email" required autoComplete="email" className="field" />
+          </div>
+          <div>
+            <label htmlFor="phone" className="field-label">
+              Phone <span className="optional">Optional</span>
+            </label>
+            <input id="phone" type="tel" name="phone" autoComplete="tel" className="field" />
+          </div>
         </div>
 
-        {/* Phone */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Phone (optional)
-          </label>
-          <input
-            type="tel"
-            name="phone"
-            className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary focus:border-transparent"
-          />
-        </div>
-
-        {/* Photo */}
-        <div>
-          <span className="block text-sm font-medium text-gray-700 mb-1">
-            Profile Photo (optional)
+          <span className="field-label">
+            Profile photo <span className="optional">Optional</span>
           </span>
-          <label className="flex items-center w-full border border-gray-300 rounded-lg overflow-hidden cursor-pointer hover:border-gray-400 transition-colors">
-            <span className="bg-gray-100 border-r border-gray-300 px-4 py-3 text-base font-medium text-gray-700 whitespace-nowrap">
-              Choose Photo
+          <label className="flex cursor-pointer items-center gap-4 rounded-xl border border-dashed border-line-strong bg-white px-4 py-4 transition-colors hover:border-accent focus-within:border-accent">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-raised text-ink-2">
+              <ImagePlus className="size-[22px]" strokeWidth={1.5} />
             </span>
-            <span className="px-4 py-3 text-base text-gray-500 truncate">
-              {photoName ?? "No file chosen"}
+            <span className="min-w-0">
+              <span className="block truncate text-base text-ink">
+                {photoName ?? "Choose a photo"}
+              </span>
+              <span className="block text-sm text-ink-3">
+                A friendly face helps seniors feel at ease
+              </span>
             </span>
             <input
               type="file"
@@ -166,28 +212,24 @@ function SignupForm() {
           </label>
         </div>
 
-        {/* Bio */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            About You *
+          <label htmlFor="bio" className="field-label">
+            About you
           </label>
           <textarea
+            id="bio"
             name="bio"
             required
-            rows={3}
-            className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary focus:border-transparent"
-            placeholder="Tell seniors a bit about yourself — what you enjoy, why you want to volunteer, etc."
+            rows={4}
+            className="field"
+            placeholder="What you enjoy, and why you want to volunteer"
           />
         </div>
 
         <SpamCheck />
 
-        <button
-          type="submit"
-          disabled={isPending}
-          className="w-full bg-primary text-white text-xl px-6 py-4 rounded-xl font-semibold hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {isPending ? "Signing up…" : "Sign Up as a Volunteer"}
+        <button type="submit" disabled={isPending} className="btn btn-primary w-full">
+          {isPending ? "Signing up…" : "Sign up as a volunteer"}
         </button>
       </form>
     </div>
@@ -196,7 +238,7 @@ function SignupForm() {
 
 export default function VolunteerSignupPage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center">Loading...</div>}>
+    <Suspense fallback={<div className="min-h-[60vh]" />}>
       <SignupForm />
     </Suspense>
   );

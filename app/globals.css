@@ -1,17 +1,178 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #047857;
-  --color-primary-light: #10b981;
-  --color-primary-dark: #065f46;
-  --color-warm-bg: #ecfdf5;
-  --color-warm-gray: #f0fdf4;
+  --color-paper: #f7f4ee;
+  --color-card: #fdfbf7;
+  --color-raised: #efe9df;
+  --color-ink: #1f1b16;
+  --color-ink-2: #5e554a;
+  --color-ink-3: #786f63;
+  --color-line: rgb(31 27 22 / 0.1);
+  --color-line-strong: rgb(31 27 22 / 0.18);
+
+  --color-accent: #2c6a4c;
+  --color-accent-dark: #22543c;
+  --color-accent-soft: #e3ebe2;
+
+  --color-stop: #b42318;
+  --color-stop-soft: #f6e6e2;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
 }
 
 html {
-  font-size: 18px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  @apply text-gray-800 leading-relaxed;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 52px;
+    padding: 0 24px;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    transition-property: background-color, border-color, color, transform;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-out-soft);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn-sm {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 16px;
+    border-radius: 8px;
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-accent-dark);
+  }
+  .btn-secondary {
+    background: var(--color-card);
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  }
+  .btn-secondary:hover {
+    background: var(--color-raised);
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-accent);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: rgb(44 106 76 / 0.35);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 160ms var(--ease-out-soft);
+  }
+  .text-link:hover {
+    text-decoration-color: var(--color-accent);
+  }
+
+  .field-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+  .field-label .optional {
+    font-weight: 400;
+    color: var(--color-ink-3);
+  }
+  .field {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid var(--color-line-strong);
+    font-size: 18px;
+    color: var(--color-ink);
+    transition-property: border-color, box-shadow;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-out-soft);
+  }
+  .field::placeholder {
+    color: var(--color-ink-3);
+  }
+  .field:hover {
+    border-color: rgb(31 27 22 / 0.3);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgb(44 106 76 / 0.18);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise-in {
+  animation: rise-in 480ms var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in {
+    animation: none;
+  }
+  .btn,
+  .field,
+  .text-link {
+    transition: none;
+  }
 }
