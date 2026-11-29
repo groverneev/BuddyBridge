@@ -1,6 +1,5 @@
 "use server";
 
-import { getSupabase } from "@/lib/supabase";
 import { getResend, ADMIN_FROM } from "@/lib/resend";
 import { verifyTurnstile } from "@/lib/turnstile";
 import {
@@ -30,40 +29,29 @@ export async function volunteerSignup(_prev: FormState, formData: FormData): Pro
     if (photo.size > MAX_PHOTO_BYTES) return { error: "That photo is too large. Please use one under 5 MB." };
   }
 
-  const supabase = getSupabase();
+  const attachments = photo
+    ? [
+        {
+          filename: `${input.name.replace(/[^\w-]+/g, "-").toLowerCase()}.${
+            ALLOWED_PHOTO_TYPES[photo.type as keyof typeof ALLOWED_PHOTO_TYPES]
+          }`,
+          content: Buffer.from(await photo.arrayBuffer()),
+        },
+      ]
+    : undefined;
 
-  let photoUrl: string | null = null;
-  if (photo) {
-    const ext = ALLOWED_PHOTO_TYPES[photo.type as keyof typeof ALLOWED_PHOTO_TYPES];
-    const fileName = `${crypto.randomUUID()}.${ext}`;
-
-    const { error: uploadError } = await supabase.storage
-      .from("volunteer-photos")
-      .upload(fileName, photo, { contentType: photo.type });
-
-    if (uploadError) {
-      console.error("Photo upload error:", uploadError);
-    } else {
-      photoUrl = supabase.storage.from("volunteer-photos").getPublicUrl(fileName).data.publicUrl;
-    }
-  }
-
-  const { error } = await supabase.from("volunteers").insert({ ...input, photo_url: photoUrl });
-
-  if (error) {
-    console.error("Supabase insert error:", error);
-    return { error: "Failed to sign up. Please try again." };
-  }
-
-  const { error: emailError } = await getResend().emails.send({
+  const { error } = await getResend().emails.send({
     from: ADMIN_FROM,
     to: process.env.ADMIN_EMAIL!,
+    replyTo: input.email,
     subject: `New Volunteer Signup — ${input.name}`,
-    react: VolunteerSignupEmail({ ...input, hasPhoto: photoUrl !== null }),
+    react: VolunteerSignupEmail({ ...input, hasPhoto: photo !== null }),
+    attachments,
   });
 
-  if (emailError) {
-    console.error("Resend email error:", emailError);
+  if (error) {
+    console.error("Resend email error:", error);
+    return { error: "We couldn't send your signup. Please try again in a moment." };
   }
 
   redirect("/volunteer/signup?success=true");

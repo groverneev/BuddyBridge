@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
+import { VOLUNTEERS } from "@/lib/volunteers";
 
 const socialLinks = [
   { href: "https://x.com/groverneev01", label: "Twitter" },
@@ -10,20 +11,7 @@ const socialLinks = [
   { href: "https://neevgrover.com", label: "Website" },
 ];
 
-const volunteers = [
-  {
-    name: "Meher Batra",
-    photo: "/meher.png",
-    school: "7th grader at Redwood Middle School",
-    bio: "Hi, I’m Meher Batra, a 7th grader at Redwood Middle School. I have a huge passion for the performing arts, specifically singing, dancing, and theater. When I’m not on stage, I love meeting new people and making friends of all ages.",
-  },
-  {
-    name: "Anaika Verma",
-    photo: "/anika.png",
-    school: "8th grader at The Harker School",
-    bio: "Hi, I’m Anaika, an 8th grader at The Harker School who is passionate about basketball and personal growth. Through sports and academics, I’ve developed a strong sense of teamwork, resilience, and responsibility. When I’m not on the court, I like listening to music and hanging out with my friends.",
-  },
-];
+const volunteers = VOLUNTEERS.filter((v) => v.id !== "neev");
 
 export default function AboutPage() {
   return (

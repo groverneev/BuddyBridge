@@ -1,8 +1,7 @@
-import PilotClient from "./pilot-client";
+import fs from "node:fs";
+import path from "node:path";
+import PilotClient, { type PilotPhoto } from "./pilot-client";
 import PageHeader from "@/components/PageHeader";
-import { getSiteImages } from "@/lib/site-images";
-
-export const dynamic = "force-dynamic";
 
 const stats = [
   { value: "14", label: "Completed jobs" },
@@ -10,8 +9,22 @@ const stats = [
   { value: "100%", label: "Completion rate" },
 ];
 
-export default async function PilotPage() {
-  const images = await getSiteImages("pilot");
+const PHOTO_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
+
+function getPilotPhotos(): PilotPhoto[] {
+  const dir = path.join(process.cwd(), "public", "pilot");
+  return fs
+    .readdirSync(dir)
+    .filter((file) => PHOTO_EXTENSIONS.has(path.extname(file).toLowerCase()))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .map((file, i) => ({
+      src: `/pilot/${encodeURIComponent(file)}`,
+      alt: `BuddyBridge pilot photo ${i + 1}`,
+    }));
+}
+
+export default function PilotPage() {
+  const photos = getPilotPhotos();
 
   return (
     <>
@@ -37,7 +50,7 @@ export default async function PilotPage() {
         </dl>
 
         <div className="mt-12">
-          <PilotClient images={images} />
+          <PilotClient photos={photos} />
         </div>
       </div>
     </>

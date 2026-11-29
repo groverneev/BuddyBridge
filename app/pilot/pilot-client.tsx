@@ -3,30 +3,18 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { SiteImageWithUrl } from "@/lib/types";
 
-function getDimensions(image: SiteImageWithUrl) {
-  if (image.width && image.height) {
-    return { width: image.width, height: image.height };
-  }
+export type PilotPhoto = { src: string; alt: string };
 
-  return image.path.includes("PORTRAIT")
-    ? { width: 900, height: 1200 }
-    : { width: 1200, height: 900 };
-}
-
-const altFor = (image: SiteImageWithUrl) =>
-  image.alt_text || "BuddyBridge pilot gallery photo";
-
-export default function PilotClient({ images }: { images: SiteImageWithUrl[] }) {
+export default function PilotClient({ photos }: { photos: PilotPhoto[] }) {
   const [index, setIndex] = useState<number | null>(null);
-  const selected = index === null ? null : images[index];
+  const selected = index === null ? null : photos[index];
 
   const close = useCallback(() => setIndex(null), []);
   const step = useCallback(
     (delta: number) =>
-      setIndex((i) => (i === null ? i : (i + delta + images.length) % images.length)),
-    [images.length]
+      setIndex((i) => (i === null ? i : (i + delta + photos.length) % photos.length)),
+    [photos.length]
   );
 
   useEffect(() => {
@@ -40,7 +28,7 @@ export default function PilotClient({ images }: { images: SiteImageWithUrl[] }) 
     return () => window.removeEventListener("keydown", onKey);
   }, [index, close, step]);
 
-  if (images.length === 0) {
+  if (photos.length === 0) {
     return (
       <p className="rounded-2xl border border-dashed border-line-strong px-6 py-16 text-center text-lg text-ink-2">
         Photos from the pilot are on their way.
@@ -54,32 +42,23 @@ export default function PilotClient({ images }: { images: SiteImageWithUrl[] }) 
   return (
     <>
       <div className="columns-2 gap-4 md:columns-3">
-        {images.map((image, i) => {
-          const { width, height } = getDimensions(image);
-          return (
-            <button
-              key={image.id}
-              type="button"
-              className="mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl bg-raised transition-opacity hover:opacity-90"
-              onClick={() => setIndex(i)}
-            >
-              <Image
-                src={image.url}
-                alt={altFor(image)}
-                width={width}
-                height={height}
-                unoptimized
-                style={{ width: "100%", height: "auto" }}
-                loading="lazy"
-              />
-              {image.caption && (
-                <span className="block bg-card px-4 py-3 text-left text-base text-ink-2">
-                  {image.caption}
-                </span>
-              )}
-            </button>
-          );
-        })}
+        {photos.map((photo, i) => (
+          <button
+            key={photo.src}
+            type="button"
+            className="mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl bg-raised transition-opacity hover:opacity-90"
+            onClick={() => setIndex(i)}
+          >
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              width={0}
+              height={0}
+              sizes="(min-width: 768px) 33vw, 50vw"
+              style={{ width: "100%", height: "auto" }}
+            />
+          </button>
+        ))}
       </div>
 
       {selected && index !== null && (
@@ -109,21 +88,17 @@ export default function PilotClient({ images }: { images: SiteImageWithUrl[] }) 
             <ChevronLeft className="size-6" strokeWidth={1.5} />
           </button>
 
-          <figure className="rise-in" onClick={(e) => e.stopPropagation()}>
-            <Image
-              src={selected.url}
-              alt={altFor(selected)}
-              {...getDimensions(selected)}
-              unoptimized
-              style={{ maxWidth: "100%", maxHeight: "80vh", width: "auto", height: "auto" }}
-              className="rounded-xl"
-            />
-            {selected.caption && (
-              <figcaption className="mt-4 text-center text-base text-white/80">
-                {selected.caption}
-              </figcaption>
-            )}
-          </figure>
+          <Image
+            key={selected.src}
+            src={selected.src}
+            alt={selected.alt}
+            width={0}
+            height={0}
+            sizes="100vw"
+            style={{ maxWidth: "100%", maxHeight: "80vh", width: "auto", height: "auto" }}
+            className="rise-in rounded-xl"
+            onClick={(e) => e.stopPropagation()}
+          />
 
           <button
             onClick={(e) => {
@@ -137,7 +112,7 @@ export default function PilotClient({ images }: { images: SiteImageWithUrl[] }) 
           </button>
 
           <p className="absolute bottom-4 text-sm tabular-nums text-white/60">
-            {index + 1} of {images.length}
+            {index + 1} of {photos.length}
           </p>
         </div>
       )}

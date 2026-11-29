@@ -1,9 +1,9 @@
 "use server";
 
-import { getSupabase } from "@/lib/supabase";
 import { getResend, ADMIN_FROM } from "@/lib/resend";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { firstError, formFields, helpRequestSchema, type FormState } from "@/lib/validation";
+import { getVolunteer } from "@/lib/volunteers";
 import HelpRequestEmail from "@/emails/HelpRequestEmail";
 import { redirect } from "next/navigation";
 
@@ -26,29 +26,13 @@ export async function requestHelp(_prev: FormState, formData: FormData): Promise
   if (!parsed.success) return { error: firstError(parsed.error) };
   const input = parsed.data;
 
-  const supabase = getSupabase();
-
-  // Look up the volunteer server-side rather than trusting a name sent by the browser.
-  const { data: volunteer } = await supabase
-    .from("volunteers")
-    .select("name")
-    .eq("id", input.volunteer_id)
-    .maybeSingle();
+  const volunteer = getVolunteer(input.volunteer_id);
   if (!volunteer) return { error: "That volunteer could not be found. Please refresh and try again." };
 
-  const { error: dbError } = await supabase.from("help_requests").insert({
-    ...input,
-    status: "pending",
-  });
-
-  if (dbError) {
-    console.error("Supabase insert error:", dbError);
-    return { error: "Failed to submit request. Please try again." };
-  }
-
-  const { error: emailError } = await getResend().emails.send({
+  const { error } = await getResend().emails.send({
     from: ADMIN_FROM,
     to: process.env.ADMIN_EMAIL!,
+    replyTo: input.senior_email ?? undefined,
     subject: `New Help Request - ${input.senior_name} needs ${volunteer.name}`,
     react: HelpRequestEmail({
       seniorName: input.senior_name,
@@ -61,8 +45,9 @@ export async function requestHelp(_prev: FormState, formData: FormData): Promise
     }),
   });
 
-  if (emailError) {
-    console.error("Resend email error:", emailError);
+  if (error) {
+    console.error("Resend email error:", error);
+    return { error: "We couldn't send your request. Please try again in a moment." };
   }
 
   redirect("/request/success");

@@ -15,10 +15,10 @@ export default function VolunteerSignupEmail(p: VolunteerSignupEmailProps) {
       <Field label="Name" value={p.name} />
       <Field label="Email" value={p.email} />
       <Field label="Phone" value={p.phone ?? "Not provided"} />
-      <Field label="Photo" value={p.hasPhoto ? "Uploaded" : "None"} />
+      <Field label="Photo" value={p.hasPhoto ? "Attached" : "None"} />
       <Field label="Bio" value={p.bio} />
       <Hr />
-      <Text style={{ fontSize: 14, color: "#374151" }}>Please review their profile in the database.</Text>
+      <Text style={{ fontSize: 14, color: "#374151" }}>Reply to welcome them, then add their profile to lib/volunteers.ts.</Text>
     </EmailLayout>
   );
 }

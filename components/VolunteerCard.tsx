@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { PublicVolunteer } from "@/lib/types";
+import type { Volunteer } from "@/lib/volunteers";
 import RequestHelpModal from "@/components/RequestHelpModal";
 
-export default function VolunteerCard({ volunteer }: { volunteer: PublicVolunteer }) {
+export default function VolunteerCard({ volunteer }: { volunteer: Volunteer }) {
   const [modalOpen, setModalOpen] = useState(false);
   const firstName = volunteer.name.split(" ")[0];
 
@@ -13,26 +13,21 @@ export default function VolunteerCard({ volunteer }: { volunteer: PublicVoluntee
     <>
       <article className="flex flex-col rounded-2xl bg-card p-3 ring-1 ring-line">
         <div className="aspect-[4/3] overflow-hidden rounded-xl bg-raised">
-          {volunteer.photo_url ? (
-            <Image
-              src={volunteer.photo_url}
-              alt={volunteer.name}
-              width={480}
-              height={360}
-              unoptimized
-              className="size-full object-cover object-top"
-            />
-          ) : (
-            <div className="flex size-full items-center justify-center font-display text-6xl text-ink-3">
-              {volunteer.name.charAt(0)}
-            </div>
-          )}
+          <Image
+            src={volunteer.photo}
+            alt={volunteer.name}
+            width={480}
+            height={360}
+            sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
+            className="size-full object-cover object-top"
+          />
         </div>
         <div className="flex flex-1 flex-col px-3 pt-5 pb-3">
           <h2 className="font-display text-[28px] leading-tight text-ink">
             {volunteer.name}
           </h2>
-          <p className="mt-3 line-clamp-5 flex-1 text-base leading-relaxed text-ink-2">
+          <p className="mt-1 text-base text-ink-3">{volunteer.school}</p>
+          <p className="mt-3 flex-1 text-base leading-relaxed text-ink-2">
             {volunteer.bio}
           </p>
           <button

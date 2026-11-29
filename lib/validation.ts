@@ -16,7 +16,7 @@ const optionalEmail = z
   .transform((v) => v || null);
 
 export const helpRequestSchema = z.object({
-  volunteer_id: z.uuid(),
+  volunteer_id: text(40),
   senior_name: text(120),
   senior_phone: text(40),
   senior_email: optionalEmail,

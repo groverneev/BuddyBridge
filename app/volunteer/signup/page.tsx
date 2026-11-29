@@ -77,12 +77,12 @@ function SignupSuccess() {
           Welcome to BuddyBridge
         </h1>
         <p className="mt-4 text-xl leading-relaxed text-ink-2">
-          Thank you for signing up. Your profile is now live, and seniors in
-          your community can ask for your help.
+          Thank you for signing up. We&apos;ll email you soon to say hello and
+          set up your helper profile.
         </p>
         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/helpers" className="btn btn-primary">
-            See your profile
+            Meet the other helpers
           </Link>
           <Link href="/conduct" className="btn btn-secondary">
             Read the code of conduct
@@ -129,7 +129,7 @@ function SignupForm() {
         </h1>
         <p className="mt-6 max-w-lg text-xl leading-relaxed text-ink-2">
           Join BuddyBridge and help seniors in your community with everyday
-          tasks. Your profile goes live as soon as you sign up.
+          tasks. We&apos;ll be in touch to set up your helper profile.
         </p>
 
         <ul className="mt-12 space-y-8">
