@@ -3,6 +3,7 @@ import Link from "next/link";
 export default function Footer() {
   const links = [
     { href: "/helpers", label: "Browse Helpers" },
+    { href: "/walk-with-buddy", label: "Walk with Buddy" },
     { href: "/volunteer/signup", label: "Become a Volunteer" },
     { href: "/our-story", label: "Our Story" },
     { href: "/about", label: "About" },

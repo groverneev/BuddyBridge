@@ -14,7 +14,13 @@ export default function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-6">
+          <Link
+            href="/walk-with-buddy"
+            className="text-gray-700 hover:text-primary font-medium"
+          >
+            Walk with Buddy
+          </Link>
           <Link
             href="/our-story"
             className="text-gray-700 hover:text-primary font-medium"
@@ -44,7 +50,7 @@ export default function Header() {
         {/* Mobile hamburger */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden p-2 -mr-2 text-gray-700"
+          className="lg:hidden p-2 -mr-2 text-gray-700"
           aria-label="Toggle menu"
         >
           {menuOpen ? (
@@ -61,7 +67,7 @@ export default function Header() {
 
       {/* Mobile menu dropdown */}
       {menuOpen && (
-        <div className="md:hidden border-t border-gray-100 bg-white px-4 py-4 space-y-3">
+        <div className="lg:hidden border-t border-gray-100 bg-white px-4 py-4 space-y-3">
           <Link
             href="/helpers"
             onClick={() => setMenuOpen(false)}
@@ -75,6 +81,13 @@ export default function Header() {
             className="block text-gray-700 px-4 py-3 rounded-lg font-medium text-center hover:bg-gray-50"
           >
             Become a Volunteer
+          </Link>
+          <Link
+            href="/walk-with-buddy"
+            onClick={() => setMenuOpen(false)}
+            className="block text-gray-700 px-4 py-3 rounded-lg font-medium text-center hover:bg-gray-50"
+          >
+            Walk with Buddy
           </Link>
           <Link
             href="/our-story"
