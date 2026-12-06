@@ -29,7 +29,3 @@ export const VOLUNTEERS: Volunteer[] = [
     bio: "Hi, I’m Anaika, an 8th grader at The Harker School who is passionate about basketball and personal growth. Through sports and academics, I’ve developed a strong sense of teamwork, resilience, and responsibility. When I’m not on the court, I like listening to music and hanging out with my friends.",
   },
 ];
-
-export function getVolunteer(id: string): Volunteer | undefined {
-  return VOLUNTEERS.find((v) => v.id === id);
-}

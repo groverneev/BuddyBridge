@@ -1,9 +1,9 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { X } from "lucide-react";
-import { requestHelp } from "@/app/actions/request-help";
-import SpamCheck from "@/components/SpamCheck";
+import { submitToFormspree } from "@/lib/formspree";
 
 export default function RequestHelpModal({
   volunteerId,
@@ -16,7 +16,24 @@ export default function RequestHelpModal({
   open: boolean;
   onClose: () => void;
 }) {
-  const [state, formAction, isPending] = useActionState(requestHelp, null);
+  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
+  const [isPending, setIsPending] = useState(false);
+
+  async function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    setIsPending(true);
+    setError(null);
+    const name = formData.get("name");
+    const err = await submitToFormspree(formData, `New Help Request - ${name} needs ${volunteerName}`);
+    if (err) {
+      setError(err);
+      setIsPending(false);
+      return;
+    }
+    router.push("/request/success");
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -66,26 +83,27 @@ export default function RequestHelpModal({
           </button>
         </div>
 
-        <form action={formAction} className="space-y-5 px-6 pt-6 pb-8 md:px-8">
-          <input type="hidden" name="volunteer_id" value={volunteerId} />
+        <form onSubmit={handleSubmit} className="space-y-5 px-6 pt-6 pb-8 md:px-8">
+          <input type="hidden" name="volunteer" value={`${volunteerName} (${volunteerId})`} />
+          <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
-          {state?.error && (
+          {error && (
             <p
               role="alert"
               className="rounded-xl bg-stop-soft px-4 py-3 text-base text-stop"
             >
-              {state.error}
+              {error}
             </p>
           )}
 
           <div>
-            <label htmlFor="senior_name" className="field-label">
+            <label htmlFor="name" className="field-label">
               Your name
             </label>
             <input
-              id="senior_name"
+              id="name"
               type="text"
-              name="senior_name"
+              name="name"
               required
               autoComplete="name"
               className="field"
@@ -94,13 +112,13 @@ export default function RequestHelpModal({
 
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label htmlFor="senior_phone" className="field-label">
+              <label htmlFor="phone" className="field-label">
                 Phone number
               </label>
               <input
-                id="senior_phone"
+                id="phone"
                 type="tel"
-                name="senior_phone"
+                name="phone"
                 required
                 autoComplete="tel"
                 className="field"
@@ -108,13 +126,13 @@ export default function RequestHelpModal({
               />
             </div>
             <div>
-              <label htmlFor="senior_email" className="field-label">
+              <label htmlFor="email" className="field-label">
                 Email <span className="optional">Optional</span>
               </label>
               <input
-                id="senior_email"
+                id="email"
                 type="email"
-                name="senior_email"
+                name="email"
                 autoComplete="email"
                 className="field"
               />
@@ -122,13 +140,13 @@ export default function RequestHelpModal({
           </div>
 
           <div>
-            <label htmlFor="senior_address" className="field-label">
+            <label htmlFor="address" className="field-label">
               Your address
             </label>
             <input
-              id="senior_address"
+              id="address"
               type="text"
-              name="senior_address"
+              name="address"
               required
               autoComplete="street-address"
               className="field"
@@ -163,8 +181,6 @@ export default function RequestHelpModal({
               placeholder="For example, Saturday at 2 pm"
             />
           </div>
-
-          <SpamCheck />
 
           <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row">
             <button

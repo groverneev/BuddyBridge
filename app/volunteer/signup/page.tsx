@@ -1,52 +1,11 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { Suspense, useTransition, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import Link from "@/components/HoverLink";
-import { Check, ImagePlus, ShieldCheck, Clock, HeartHandshake } from "lucide-react";
-import { volunteerSignup } from "@/app/actions/volunteer-signup";
-import SpamCheck from "@/components/SpamCheck";
+import { Check, ShieldCheck, Clock, HeartHandshake } from "lucide-react";
+import { submitToFormspree } from "@/lib/formspree";
 import BridgeMark from "@/components/BridgeMark";
-
-async function compressImage(file: File): Promise<File> {
-  return new Promise((resolve) => {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const img = new Image();
-      img.onload = () => {
-        const MAX = 1200;
-        let { width, height } = img;
-        if (width > MAX || height > MAX) {
-          if (width >= height) {
-            height = Math.round((height / width) * MAX);
-            width = MAX;
-          } else {
-            width = Math.round((width / height) * MAX);
-            height = MAX;
-          }
-        }
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        canvas.getContext("2d")!.drawImage(img, 0, 0, width, height);
-        canvas.toBlob(
-          (blob) =>
-            resolve(
-              blob
-                ? new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), {
-                    type: "image/jpeg",
-                  })
-                : file
-            ),
-          "image/jpeg",
-          0.82
-        );
-      };
-      img.src = e.target!.result as string;
-    };
-    reader.readAsDataURL(file);
-  });
-}
 
 const expectations = [
   {
@@ -96,8 +55,8 @@ function SignupSuccess() {
 function SignupForm() {
   const searchParams = useSearchParams();
   const success = searchParams.get("success");
-  const [isPending, startTransition] = useTransition();
-  const [photoName, setPhotoName] = useState<string | null>(null);
+  const router = useRouter();
+  const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   if (success) return <SignupSuccess />;
@@ -105,16 +64,12 @@ function SignupForm() {
   async function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    const photo = formData.get("photo") as File | null;
-    if (photo && photo.size > 0) {
-      const compressed = await compressImage(photo);
-      formData.set("photo", compressed, compressed.name);
-    }
+    setIsPending(true);
     setError(null);
-    startTransition(async () => {
-      const result = await volunteerSignup(null, formData);
-      if (result?.error) setError(result.error);
-    });
+    const err = await submitToFormspree(formData, `New Volunteer Signup - ${formData.get("name")}`);
+    setIsPending(false);
+    if (err) setError(err);
+    else router.push("/volunteer/signup?success=true");
   }
 
   return (
@@ -158,6 +113,8 @@ function SignupForm() {
         onSubmit={handleSubmit}
         className="rise-in h-fit space-y-5 rounded-3xl bg-card p-6 ring-1 ring-line [animation-delay:80ms] md:p-10"
       >
+        <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+
         {error && (
           <p role="alert" className="rounded-xl bg-stop-soft px-4 py-3 text-base text-stop">
             {error}
@@ -187,32 +144,6 @@ function SignupForm() {
         </div>
 
         <div>
-          <span className="field-label">
-            Profile photo <span className="optional">Optional</span>
-          </span>
-          <label className="flex cursor-pointer items-center gap-4 rounded-xl border border-dashed border-line-strong bg-white px-4 py-4 transition-colors hover:border-accent focus-within:border-accent">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-raised text-ink-2">
-              <ImagePlus className="size-[22px]" strokeWidth={1.5} />
-            </span>
-            <span className="min-w-0">
-              <span className="block truncate text-base text-ink">
-                {photoName ?? "Choose a photo"}
-              </span>
-              <span className="block text-sm text-ink-3">
-                A friendly face helps seniors feel at ease
-              </span>
-            </span>
-            <input
-              type="file"
-              name="photo"
-              accept="image/*"
-              className="sr-only"
-              onChange={(e) => setPhotoName(e.target.files?.[0]?.name ?? null)}
-            />
-          </label>
-        </div>
-
-        <div>
           <label htmlFor="bio" className="field-label">
             About you
           </label>
@@ -225,8 +156,6 @@ function SignupForm() {
             placeholder="What you enjoy, and why you want to volunteer"
           />
         </div>
-
-        <SpamCheck />
 
         <button type="submit" disabled={isPending} className="btn btn-primary w-full">
           {isPending ? "Signing up…" : "Sign up as a volunteer"}
