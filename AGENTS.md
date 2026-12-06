@@ -10,7 +10,6 @@ BuddyBridge ([buddybridge.us](https://buddybridge.us)) is a marketplace connecti
 - Formspree (form submissions are emailed to the admin)
 - Hosted on Vercel (Vercel Analytics)
 - Bun as package manager (`bun install`, `bun dev`, `bun run build`); Next.js still runs on Node
-- Sentry error tracking (disabled when DSN unset; never collects request bodies — they contain seniors' addresses)
 - lucide-react icons; fonts Figtree (UI) and Newsreader (headlines) via `next/font`
 
 ## Data
