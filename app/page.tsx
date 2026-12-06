@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/HoverLink";
 import {
   ArrowRight,
   BrushCleaning,
@@ -9,7 +9,7 @@ import {
   Laptop,
   Trash2,
 } from "lucide-react";
-import heroPicture from "@/public/HomepagePicture.png";
+import heroPicture from "@/public/HomepagePicture.jpg";
 import BridgeMark from "@/components/BridgeMark";
 
 const tasks = [
@@ -58,9 +58,9 @@ const reviews = [
 ];
 
 const faces = [
-  { src: "/neev.png", name: "Neev" },
-  { src: "/meher.png", name: "Meher" },
-  { src: "/anika.png", name: "Anaika" },
+  { src: "/neev.jpg", name: "Neev" },
+  { src: "/meher.jpg", name: "Meher" },
+  { src: "/anika.jpg", name: "Anaika" },
 ];
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -124,7 +124,7 @@ export default function HomePage() {
             </p>
             <div className="mt-4 flex items-center gap-3 border-t border-line pt-4">
               <Image
-                src="/neev.png"
+                src="/neev.jpg"
                 alt=""
                 width={36}
                 height={36}

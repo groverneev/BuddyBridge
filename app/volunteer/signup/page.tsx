@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { Suspense, useTransition, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/HoverLink";
 import { Check, ImagePlus, ShieldCheck, Clock, HeartHandshake } from "lucide-react";
 import { volunteerSignup } from "@/app/actions/volunteer-signup";
 import SpamCheck from "@/components/SpamCheck";

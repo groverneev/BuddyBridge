@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/HoverLink";
 import { ArrowRight, Camera, Check, X } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 

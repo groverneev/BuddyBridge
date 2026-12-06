@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/HoverLink";
 import PageHeader from "@/components/PageHeader";
 import BridgeMark from "@/components/BridgeMark";
 
@@ -87,7 +87,7 @@ export default function OurStoryPage() {
 
         <div className="flex items-center gap-4 pt-6">
           <Image
-            src="/neev.png"
+            src="/neev.jpg"
             alt=""
             width={56}
             height={56}

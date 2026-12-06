@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/HoverLink";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import { VOLUNTEERS } from "@/lib/volunteers";
@@ -56,7 +56,7 @@ export default function AboutPage() {
           <h2 className="text-lg font-medium text-ink">The creator</h2>
           <div className="grid max-w-2xl gap-8 sm:grid-cols-[160px_1fr]">
             <Image
-              src="/neev.png"
+              src="/neev.jpg"
               alt="Neev Grover"
               width={320}
               height={400}

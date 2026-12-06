@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: "BuddyBridge",
     type: "website",
     locale: "en_US",
-    images: [{ url: "/HomepagePicture.png", alt: "A BuddyBridge teen volunteer helping a senior neighbor" }],
+    images: [{ url: "/HomepagePicture.jpg", alt: "A BuddyBridge teen volunteer helping a senior neighbor" }],
   },
   twitter: { card: "summary_large_image" },
 };

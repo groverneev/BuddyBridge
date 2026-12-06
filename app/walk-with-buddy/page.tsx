@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/HoverLink";
 import { Check, Footprints } from "lucide-react";
 import BridgeMark from "@/components/BridgeMark";
 
