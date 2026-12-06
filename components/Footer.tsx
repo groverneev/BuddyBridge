@@ -22,6 +22,7 @@ const groups = [
       { href: "/our-story", label: "Our story" },
       { href: "/pilot", label: "Our pilot" },
       { href: "/about", label: "About" },
+      { href: "/contact", label: "Contact" },
     ],
   },
 ];

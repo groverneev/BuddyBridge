@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/volunteer/signup", 0.8],
     ["/about", 0.6],
     ["/our-story", 0.6],
+    ["/contact", 0.5],
     ["/pilot", 0.5],
     ["/conduct", 0.4],
   ];
