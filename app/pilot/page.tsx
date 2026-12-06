@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import fs from "node:fs";
 import path from "node:path";
 import PilotClient, { type PilotPhoto } from "./pilot-client";
@@ -22,6 +23,12 @@ function getPilotPhotos(): PilotPhoto[] {
       alt: `BuddyBridge pilot photo ${i + 1}`,
     }));
 }
+
+export const metadata: Metadata = {
+  title: "Pilot program — BuddyBridge",
+  description:
+    "Photos and results from BuddyBridge's pilot, with teen volunteers and senior neighbors connecting in our community.",
+};
 
 export default function PilotPage() {
   const photos = getPilotPhotos();

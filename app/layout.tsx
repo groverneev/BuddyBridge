@@ -21,9 +21,18 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://buddybridge.us"),
   title: "BuddyBridge — Friendly Help from Local Volunteers",
   description:
     "Connect with trusted teen volunteers in your community for help with everyday tasks like tech setup, household chores, and companionship.",
+  applicationName: "BuddyBridge",
+  openGraph: {
+    siteName: "BuddyBridge",
+    type: "website",
+    locale: "en_US",
+    images: [{ url: "/HomepagePicture.png", alt: "A BuddyBridge teen volunteer helping a senior neighbor" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

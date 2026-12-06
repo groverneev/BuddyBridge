@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
@@ -20,6 +21,12 @@ function Divider() {
     </div>
   );
 }
+
+export const metadata: Metadata = {
+  title: "Our story — BuddyBridge",
+  description:
+    "Why BuddyBridge started: seniors who need a hand with everyday tasks, and teens looking for real connection beyond their screens.",
+};
 
 export default function OurStoryPage() {
   return (

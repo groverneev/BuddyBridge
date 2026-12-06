@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Camera, Check, X } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
@@ -63,6 +64,12 @@ function Section({
     </section>
   );
 }
+
+export const metadata: Metadata = {
+  title: "Volunteer code of conduct — BuddyBridge",
+  description:
+    "How BuddyBridge keeps seniors and teen volunteers safe: outdoor-only tasks, no entering homes, and clear rules for every visit.",
+};
 
 export default function ConductPage() {
   return (

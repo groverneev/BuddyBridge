@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Request received — BuddyBridge",
+  robots: { index: false, follow: true },
+};
 
 export default function RequestSuccessPage() {
   return (

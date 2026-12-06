@@ -1,0 +1,14 @@
+# BuddyBridge
+
+> BuddyBridge is a free platform that connects seniors with trusted local teen volunteers for everyday help: moving trash bins to the curb, tech setup, watering plants, sweeping walkways, and companionship. It never costs anything. Volunteers work outdoors only and never enter a senior's home.
+
+## Pages
+
+- [Home](https://buddybridge.us/): What BuddyBridge does and how to ask for help.
+- [Our helpers](https://buddybridge.us/helpers): Browse teen volunteers and request one.
+- [Walk with Buddy](https://buddybridge.us/walk-with-buddy): Free program pairing seniors with a teen volunteer for regular neighborhood walks.
+- [Volunteer](https://buddybridge.us/volunteer/signup): Teens can sign up to help neighbors and earn service hours.
+- [About](https://buddybridge.us/about): Mission and how it works.
+- [Our story](https://buddybridge.us/our-story): Why BuddyBridge was started.
+- [Pilot program](https://buddybridge.us/pilot): Photos from the pilot.
+- [Code of conduct](https://buddybridge.us/conduct): Safety rules for volunteers.

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -12,6 +13,12 @@ const socialLinks = [
 ];
 
 const volunteers = VOLUNTEERS.filter((v) => v.id !== "neev");
+
+export const metadata: Metadata = {
+  title: "About — BuddyBridge",
+  description:
+    "BuddyBridge is a free platform that connects seniors with trusted teen volunteers for everyday help, building connections across generations.",
+};
 
 export default function AboutPage() {
   return (
