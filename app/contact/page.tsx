@@ -18,6 +18,10 @@ export default function ContactPage() {
       />
       <div className="mx-auto max-w-6xl px-6 py-16 md:px-8 md:py-20">
         <ContactForm />
+        <p className="mx-auto mt-8 max-w-xl text-center text-base text-ink-2">
+          Prefer email? Write to us at{" "}
+          <span className="font-medium text-ink">groverneev at gmail dot com</span>.
+        </p>
       </div>
     </>
   );
