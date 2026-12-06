@@ -17,24 +17,24 @@ const redZone = [
   { title: "No heavy lifting", detail: "Do not lift items over 30 lbs" },
   { title: "No chemicals", detail: "No pesticides, weed killers, or fertilizers" },
   { title: "No driving", detail: "Do not drive the senior or use their vehicle" },
-  { title: "No entering the home", detail: "Under any circumstances" },
+  { title: "No going inside", detail: "Not the house, garage or shed" },
 ];
 
 const conductRules = [
   {
     title: "Punctuality",
     description:
-      "If you claim a time window, you must fulfill it. If an emergency arises, notify the coordinator and cancel in advance.",
+      "If you claim a time window, show up for it. If something comes up, tell the coordinator and cancel ahead of time.",
   },
   {
     title: "Privacy",
     description:
-      "You may not share the senior's name, address, or personal details on social media. Photos uploaded for verification remain private within the BuddyBridge system.",
+      "Never post a senior's name, address or personal details on social media. Verification photos stay private.",
   },
   {
     title: "Respect",
     description:
-      "Treat all neighbors with patience and kindness. Many seniors may move slowly or repeat themselves. Always listen respectfully.",
+      "Be patient and kind. Some seniors move slowly or repeat themselves, so take your time and listen.",
   },
 ];
 
@@ -52,7 +52,7 @@ function Section({
   return (
     <section className="grid gap-8 border-t border-line py-16 lg:grid-cols-[1fr_2fr] lg:gap-16">
       <div>
-        <p className="font-display text-xl tabular-nums text-accent">{number}</p>
+        <p className="font-display text-xl tabular-nums text-ink-3">{number}</p>
         <h2 className="mt-2 font-display text-[32px] leading-tight tracking-[-0.01em] text-ink">
           {title}
         </h2>
@@ -77,43 +77,42 @@ export default function ConductPage() {
       <PageHeader
         eyebrow="For volunteers"
         title="Code of conduct"
-        lede="How we keep everyone safe and our volunteers accountable."
+        lede="The rules every volunteer follows on every visit, so seniors and volunteers both stay safe."
       />
 
       <div className="mx-auto max-w-6xl px-6 md:px-8">
         <Section
           number="01"
-          title="The safety boundary"
+          title="Stay outdoors"
           intro={
             <>
-              For the safety of both our volunteers and our senior neighbors,
-              BuddyBridge operates under a strict{" "}
-              <span className="font-medium text-ink">outdoors-only</span> mandate.
+              Every BuddyBridge visit happens outside. This is the one rule
+              with no exceptions.
             </>
           }
         >
           <div className="rounded-2xl bg-stop-soft p-6">
-            <p className="text-lg font-medium text-stop">The red line</p>
+            <p className="text-lg font-medium text-stop">Never go inside</p>
             <p className="mt-1 text-lg text-ink">
-              Volunteers are strictly prohibited from entering a senior&apos;s
-              residence, including their house, garage, or shed, for any reason.
+              Volunteers don&apos;t enter a senior&apos;s house, garage or shed,
+              for any reason.
             </p>
           </div>
           <dl className="mt-8 grid gap-8 sm:grid-cols-2">
             <div>
-              <dt className="text-lg font-medium text-ink">The protocol</dt>
+              <dt className="text-lg font-medium text-ink">Where visits happen</dt>
               <dd className="mt-2 text-lg text-ink-2">
-                All interactions, like handing over mail, confirming a task, or
-                chatting, happen outside the door or in the yard.
+                Handing over mail, checking on a task or just chatting all
+                happen at the door or in the yard.
               </dd>
             </div>
             <div>
-              <dt className="text-lg font-medium text-ink">The script</dt>
+              <dt className="text-lg font-medium text-ink">If you&apos;re invited in</dt>
               <dd className="mt-2 text-lg text-ink-2">
-                If invited inside, even for water or snacks, politely decline:
+                Even for water or a snack, politely say:
                 <span className="mt-3 block rounded-xl bg-card px-4 py-3 text-ink ring-1 ring-line">
-                  &ldquo;Thank you so much, but we have strict outdoor-only
-                  safety rules.&rdquo;
+                  &ldquo;Thank you so much, but we have an outdoors-only safety
+                  rule.&rdquo;
                 </span>
               </dd>
             </div>
@@ -123,13 +122,13 @@ export default function ConductPage() {
         <Section
           number="02"
           title="Approved tasks"
-          intro="Volunteers may only do tasks in the green zone. Anything in the red zone is off-limits."
+          intro="Only do tasks from the allowed list. Everything on the other list is off-limits, even if you’re asked."
         >
           <div className="grid gap-6 md:grid-cols-2">
             <div className="rounded-2xl bg-card p-6 ring-1 ring-line">
               <p className="flex items-center gap-2 text-lg font-medium text-accent">
                 <span className="size-2.5 rounded-full bg-accent" />
-                Green zone, allowed
+                Allowed
               </p>
               <ul className="mt-4 space-y-3">
                 {greenZone.map((item) => (
@@ -143,7 +142,7 @@ export default function ConductPage() {
             <div className="rounded-2xl bg-card p-6 ring-1 ring-line">
               <p className="flex items-center gap-2 text-lg font-medium text-stop">
                 <span className="size-2.5 rounded-full bg-stop" />
-                Red zone, prohibited
+                Not allowed
               </p>
               <ul className="mt-4 space-y-3">
                 {redZone.map((item) => (
@@ -162,33 +161,33 @@ export default function ConductPage() {
 
         <Section
           number="03"
-          title="Verification and hours"
+          title="Service hours"
           intro={
             <>
-              We take the integrity of your service hours seriously. To receive
-              official credit, follow the{" "}
-              <span className="font-medium text-ink">Link-Point system</span>.
+              Your hours are tracked in{" "}
+              <span className="font-medium text-ink">Link-Points</span>. Each
+              finished task earns points once it&apos;s verified.
             </>
           }
         >
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="rounded-2xl bg-card p-6 ring-1 ring-line">
               <Camera className="size-6 text-ink-3" strokeWidth={1.5} />
-              <p className="mt-4 text-lg font-medium text-ink">Photo proof required</p>
+              <p className="mt-4 text-lg font-medium text-ink">Send a photo</p>
               <p className="mt-2 text-base text-ink-2">
-                Upload a clear photo of the completed task, like bins at the
-                curb, to unlock your points.
+                Take a clear photo of the finished task, like bins at the curb.
+                That&apos;s how it gets verified.
               </p>
             </div>
             <div className="flex flex-col justify-between rounded-2xl bg-accent-dark p-6 text-white">
-              <p className="text-base text-white/70">Exchange rate</p>
+              <p className="text-base text-white/70">Conversion</p>
               <div className="mt-4">
                 <p className="font-display text-[56px] leading-none tabular-nums">
                   60
                   <span className="ml-2 text-xl text-white/70">Link-Points</span>
                 </p>
                 <p className="mt-3 text-lg">
-                  = 1 verified service hour, officially logged and recognized
+                  equal one verified service hour
                 </p>
               </div>
             </div>
@@ -197,8 +196,8 @@ export default function ConductPage() {
 
         <Section
           number="04"
-          title="Professionalism"
-          intro="You are an ambassador for your school and your generation. Act accordingly."
+          title="On every visit"
+          intro="You represent your school and BuddyBridge each time you show up."
         >
           <dl className="divide-y divide-line border-y border-line">
             {conductRules.map((rule) => (
@@ -212,7 +211,7 @@ export default function ConductPage() {
 
         <div className="border-t border-line py-16">
           <Link href="/volunteer/signup" className="btn btn-primary">
-            I&apos;m in, sign me up
+            Sign up to volunteer
             <ArrowRight className="size-5" strokeWidth={1.75} />
           </Link>
         </div>
