@@ -28,6 +28,7 @@ export const metadata: Metadata = {
   title: "Pilot program — BuddyBridge",
   description:
     "Photos and results from BuddyBridge's pilot, with teen volunteers and senior neighbors connecting in our community.",
+  alternates: { canonical: "/pilot" },
 };
 
 export default function PilotPage() {

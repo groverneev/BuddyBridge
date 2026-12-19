@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "@/components/HoverLink";
 import {
@@ -63,6 +64,34 @@ const faces = [
   { src: "/anika.jpg", name: "Anaika" },
 ];
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+// Tells Google the site's name and who runs it, so results show "BuddyBridge"
+// rather than the bare domain.
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://buddybridge.us/#website",
+      name: "BuddyBridge",
+      url: "https://buddybridge.us/",
+      publisher: { "@id": "https://buddybridge.us/#organization" },
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://buddybridge.us/#organization",
+      name: "BuddyBridge",
+      url: "https://buddybridge.us/",
+      logo: "https://buddybridge.us/icon.svg",
+      description:
+        "A free service connecting seniors with trusted local teen volunteers for everyday help.",
+    },
+  ],
+};
+
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <p className="mb-4 flex items-center gap-2 text-base text-ink-3">
@@ -77,6 +106,10 @@ export default function HomePage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-12 pb-20 md:px-8 lg:min-h-[min(calc(100svh-72px),880px)] lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-16">
         <div className="rise-in">
           <p className="mb-6 text-lg text-ink-2">

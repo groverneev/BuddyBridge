@@ -69,6 +69,7 @@ export const metadata: Metadata = {
   title: "Volunteer code of conduct — BuddyBridge",
   description:
     "How BuddyBridge keeps seniors and teen volunteers safe: outdoor-only tasks, no entering homes, and clear rules for every visit.",
+  alternates: { canonical: "/conduct" },
 };
 
 export default function ConductPage() {

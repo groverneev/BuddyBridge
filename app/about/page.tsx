@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: "About — BuddyBridge",
   description:
     "BuddyBridge is a free platform that connects seniors with trusted teen volunteers for everyday help, building connections across generations.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

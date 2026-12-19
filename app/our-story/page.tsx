@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   title: "Our story — BuddyBridge",
   description:
     "Why BuddyBridge started: seniors who need a hand with everyday tasks, and teens looking for real connection beyond their screens.",
+  alternates: { canonical: "/our-story" },
 };
 
 export default function OurStoryPage() {

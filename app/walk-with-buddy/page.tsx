@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Walk with Buddy — BuddyBridge",
   description:
     "A free BuddyBridge program that pairs seniors with a teen volunteer for regular neighborhood walks and good conversation.",
+  alternates: { canonical: "/walk-with-buddy" },
 };
 
 const steps = [

@@ -6,6 +6,7 @@ import { VOLUNTEERS } from "@/lib/volunteers";
 export const metadata: Metadata = {
   title: "Our helpers — BuddyBridge",
   description: "Meet BuddyBridge's teen volunteers and ask one of them for a hand.",
+  alternates: { canonical: "/helpers" },
 };
 
 export default function HelpersPage() {
